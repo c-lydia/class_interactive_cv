@@ -3,10 +3,18 @@ import 'package:flutter/material.dart';
 import '../themes/theme.dart';
 
 class CvProfile extends StatelessWidget {
-  const CvProfile({super.key, this.wideLayout, this.laptopLayout});
+  const CvProfile({
+    super.key,
+    this.wideLayout,
+    this.laptopLayout,
+    this.portraitWidth,
+    this.portraitHeight,
+  });
 
   final bool? wideLayout;
   final bool? laptopLayout;
+  final double? portraitWidth;
+  final double? portraitHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -14,17 +22,24 @@ class CvProfile extends StatelessWidget {
       builder: (context, constraints) {
         final wide = wideLayout ?? constraints.maxWidth >= 1000;
         final laptop = laptopLayout ?? (constraints.maxWidth >= 600 && !wide);
-        final portrait = _portrait(context, wide: wide);
+        final portrait = _portrait(
+          context,
+          wide: wide,
+          size: wide
+              ? (constraints.maxWidth - 8).clamp(0.0, 272.0)
+              : portraitWidth ?? (laptop ? 128 : 104),
+          height: portraitHeight ?? (laptop ? 144 : 120),
+        );
         final details = _details(context, wide: wide);
 
         if (wide) {
           return Align(
             alignment: Alignment.topRight,
             child: SizedBox(
-              width: 200,
+              width: 280,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [portrait, const SizedBox(height: 8), details],
+                children: [portrait, const SizedBox(height: 12), details],
               ),
             ),
           );
@@ -39,27 +54,23 @@ class CvProfile extends StatelessWidget {
         );
 
         if (laptop) {
-          return ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 380),
-            child: DecoratedBox(
-              decoration: ShapeDecoration(
-                color: Theme.of(context).colorScheme.surface,
-                shape: BeveledRectangleBorder(
-                  borderRadius: BorderRadius.circular(CvLayout.cardCornerCut),
-                  side: BorderSide(
-                    width: CvLayout.borderWidth,
-                    color: Theme.of(context).colorScheme.outline,
-                  ),
+          return DecoratedBox(
+            decoration: ShapeDecoration(
+              color: Theme.of(context).colorScheme.surface,
+              shape: BeveledRectangleBorder(
+                borderRadius: BorderRadius.circular(CvLayout.cardCornerCut),
+                side: BorderSide(
+                  width: CvLayout.borderWidth,
+                  color: Theme.of(context).colorScheme.outline,
                 ),
               ),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
-                child: row,
-              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
+              child: row,
             ),
           );
         }
-
         return row;
       },
     );
@@ -80,9 +91,17 @@ class CvProfile extends StatelessWidget {
           ),
           const SizedBox(height: 8),
         ],
-        Text('Chheng Lydiya', style: theme.textTheme.titleMedium),
+        Text(
+          'Chheng Lydiya',
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontSize: wide ? 22 : 18,
+          ),
+        ),
         const SizedBox(height: 4),
-        Text('Engineering Student', style: theme.textTheme.bodyMedium),
+        Text(
+          'Engineering Student',
+          style: theme.textTheme.bodyMedium?.copyWith(fontSize: wide ? 18 : 14),
+        ),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -107,7 +126,12 @@ class CvProfile extends StatelessWidget {
                 ),
                 const SizedBox(width: 4),
                 Flexible(
-                  child: Text('Cambodia', style: theme.textTheme.bodyMedium),
+                  child: Text(
+                    'Cambodia',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontSize: wide ? 18 : 14,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -117,7 +141,12 @@ class CvProfile extends StatelessWidget {
     );
   }
 
-  Widget _portrait(BuildContext context, {required bool wide}) {
+  Widget _portrait(
+    BuildContext context, {
+    required bool wide,
+    required double size,
+    required double height,
+  }) {
     return Stack(
       children: [
         Padding(
@@ -126,8 +155,8 @@ class CvProfile extends StatelessWidget {
             borderRadius: BorderRadius.circular(CvLayout.portraitRadius),
             child: Image.asset(
               'assets/imgs/profile.jpg',
-              width: wide ? 120 : 88,
-              height: wide ? 120 : 104,
+              width: size,
+              height: wide ? size : height,
               fit: BoxFit.cover,
               semanticLabel: 'Portrait of Chheng Lydiya',
             ),

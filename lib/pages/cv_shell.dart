@@ -112,7 +112,8 @@ class _CvShellState extends State<CvShell> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final width = constraints.maxWidth / MediaQuery.textScalerOf(context).scale(1);
+        final width =
+            constraints.maxWidth / MediaQuery.textScalerOf(context).scale(1);
         final layout = width < 600
             ? CvLayoutMode.mobile
             : width < 1000
@@ -125,7 +126,14 @@ class _CvShellState extends State<CvShell> {
             constraints: const BoxConstraints(
               maxWidth: CvLayout.contentMaxWidth + 2 * CvLayout.pagePaddingWide,
             ),
-            child: HomePage(layout: layout),
+            child: HomePage(
+              layout: layout,
+              onNavigate: (index) {
+                setState(() {
+                  selectedIndex = index;
+                });
+              },
+            ),
           ),
         );
 

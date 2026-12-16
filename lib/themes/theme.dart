@@ -107,19 +107,20 @@ class CvTheme {
       onSurface: LightCvColors.mainText,
       onSurfaceVariant: LightCvColors.secondaryText,
       outline: LightCvColors.border,
-      error: LightCvColors.error
+      error: LightCvColors.error,
     ),
-    textTheme: TextTheme(
-      headlineLarge: CvTypography.pageHeading,
-      headlineMedium: CvTypography.sectionHeading,
-      titleMedium: CvTypography.cardTitle,
-      bodyLarge: CvTypography.body,
-      bodyMedium: CvTypography.supportingText,
-      labelSmall: CvTypography.smallLabels
-    ).apply(
-      bodyColor: LightCvColors.mainText,
-      displayColor: LightCvColors.mainText,
-    ),
+    textTheme:
+        TextTheme(
+          headlineLarge: CvTypography.pageHeading,
+          headlineMedium: CvTypography.sectionHeading,
+          titleMedium: CvTypography.cardTitle,
+          bodyLarge: CvTypography.body,
+          bodyMedium: CvTypography.supportingText,
+          labelSmall: CvTypography.smallLabels,
+        ).apply(
+          bodyColor: LightCvColors.mainText,
+          displayColor: LightCvColors.mainText,
+        ),
   );
 
   static final darkTheme = ThemeData(
@@ -137,18 +138,19 @@ class CvTheme {
       onSurface: DarkCvColors.mainText,
       onSurfaceVariant: DarkCvColors.secondaryText,
       outline: DarkCvColors.border,
-      error: DarkCvColors.error
+      error: DarkCvColors.error,
     ),
-    textTheme: TextTheme(
-      headlineLarge: CvTypography.pageHeading,
-      headlineMedium: CvTypography.sectionHeading,
-      titleMedium: CvTypography.cardTitle,
-      bodyLarge: CvTypography.body,
-      bodyMedium: CvTypography.supportingText,
-      labelSmall: CvTypography.smallLabels
-    ).apply(
-      bodyColor: DarkCvColors.mainText,
-      displayColor: DarkCvColors.mainText,
-    ),
+    textTheme:
+        TextTheme(
+          headlineLarge: CvTypography.pageHeading,
+          headlineMedium: CvTypography.sectionHeading,
+          titleMedium: CvTypography.cardTitle,
+          bodyLarge: CvTypography.body,
+          bodyMedium: CvTypography.supportingText,
+          labelSmall: CvTypography.smallLabels,
+        ).apply(
+          bodyColor: DarkCvColors.mainText,
+          displayColor: DarkCvColors.mainText,
+        ),
   );
 }

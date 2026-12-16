@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:interacive_cv/pages/cv_shell.dart';
 import 'package:interacive_cv/pages/home_page.dart';
@@ -6,6 +7,15 @@ import 'package:interacive_cv/themes/theme.dart';
 import 'package:interacive_cv/widgets/cv_navigation_item.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    for (final font in ['UbuntuSans', 'UbuntuSansMono']) {
+      final family = font == 'UbuntuSans' ? 'Ubuntu Sans' : 'Ubuntu Sans Mono';
+      await (FontLoader(
+        family,
+      )..addFont(rootBundle.load('assets/fonts/$font.ttf'))).load();
+    }
+  });
   for (final width in [320.0, 599.0, 600.0, 999.0, 1000.0, 1280.0]) {
     for (final dark in [false, true]) {
       for (final scale in [1.0, 2.0]) {
