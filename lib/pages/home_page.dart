@@ -28,11 +28,9 @@ class HomePage extends StatelessWidget {
               )
             : 0.0;
         final openingSpacing = CvLayout.sectionSpacing + 16 * growth;
-        final compactHeadingSize =
-            (mobile ? 32.0 : 40.0) + (mobile ? 8 : 12) * growth;
+        final compactHeadingSize = (mobile ? 32.0 : 40.0) + (mobile ? 8 : 12) * growth;
         final compactBodySize = 16.0 + 2 * growth;
-        final portraitHeight =
-            (mobile ? 120.0 : 144.0) + (mobile ? 60 : 76) * growth;
+        final portraitHeight = (mobile ? 120.0 : 144.0) + (mobile ? 60 : 76) * growth;
         final portraitWidth = portraitHeight * (mobile ? 104 / 120 : 128 / 144);
         final contentWidth = viewport.maxWidth - 2 * pagePadding;
         final wide = layout == CvLayoutMode.wide;

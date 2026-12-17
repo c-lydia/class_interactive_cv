@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../themes/theme.dart';
 import '../widgets/cv_navigation_item.dart';
 import 'home_page.dart';
+import 'experience_page.dart';
 
 class CvShell extends StatefulWidget {
   const CvShell({super.key});
@@ -126,14 +127,16 @@ class _CvShellState extends State<CvShell> {
             constraints: const BoxConstraints(
               maxWidth: CvLayout.contentMaxWidth + 2 * CvLayout.pagePaddingWide,
             ),
-            child: HomePage(
-              layout: layout,
-              onNavigate: (index) {
-                setState(() {
-                  selectedIndex = index;
-                });
-              },
-            ),
+            child: selectedIndex == 1
+                ? ExperiencePage(layout: layout)
+                : HomePage(
+                    layout: layout,
+                    onNavigate: (index) {
+                      setState(() {
+                        selectedIndex = index;
+                      });
+                    },
+                  ),
           ),
         );
 
