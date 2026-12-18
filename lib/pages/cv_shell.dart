@@ -4,6 +4,7 @@ import '../themes/theme.dart';
 import '../widgets/cv_navigation_item.dart';
 import 'home_page.dart';
 import 'experience_page.dart';
+import 'project_page.dart';
 
 class CvShell extends StatefulWidget {
   const CvShell({super.key});
@@ -129,7 +130,9 @@ class _CvShellState extends State<CvShell> {
             ),
             child: selectedIndex == 1
                 ? ExperiencePage(layout: layout)
-                : HomePage(
+                : selectedIndex == 2
+                  ? ProjectPage(layout: layout)
+                  : HomePage(
                     layout: layout,
                     onNavigate: (index) {
                       setState(() {
